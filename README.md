@@ -1,5 +1,7 @@
 # permission_saas_config
 
+[![CI](https://github.com/Permission-SaaS/permission_saas_config/actions/workflows/push-ci.yml/badge.svg)](https://github.com/Permission-SaaS/permission_saas_config/actions/workflows/push-ci.yml)
+
 Config Server do **Permission SaaS** (`config-server`, porta 8888), com Spring Cloud Config. Serve a
 configuração de ambiente do profile `prod` ao `permission-service` e ao `audit-service`: endereços de
 banco, do RabbitMQ e do `audit-service`, e log de SQL. Senhas e segredos não passam por aqui (ADR-012
@@ -62,6 +64,9 @@ curl http://localhost:8888/audit-service/prod
 ```bash
 ./mvnw clean package
 ```
+
+O CI ([GitHub Actions](.github/workflows/push-ci.yml)) roda o `./mvnw -B verify` com o Java 21 a cada push, em
+qualquer branch: por enquanto, ele confere que o projeto compila e monta o `.jar`.
 
 ## Licença
 
